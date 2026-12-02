@@ -18,7 +18,7 @@ namespace _18
 
             while (opp != 0)
             {
-                Console.WriteLine("========== BIBLIOTECA ==========\r\n\r\n1 - Cadastrar livro\r\n2 - Cadastrar revista\r\n3 - Listar todos os itens\r\n4 - Buscar item pelo código\r\n5 - Emprestar item\r\n6 - Devolver item\r\n7 - Listar itens disponíveis\r\n8 - Relatórios com LINQ\r\n9 - Listar categorias\r\n0 - Sair");
+                Console.WriteLine("========== BIBLIOTECA ==========\r\n\r\n1 - Cadastrar livro\r\n2 - Cadastrar revista\r\n3 - Listar todos os itens\r\n4 - Buscar item pelo código\r\n5 - Emprestar item\r\n6 - Devolver item\r\n7 - Listar itens disponíveis\r\n8 - Relatórios com LINQ\r\n9 - Listar categorias\r\n - 10 listas itens indisponiveis \r\n - Sair");
                 opp = int.Parse(Console.ReadLine());
 
                 switch (opp)
@@ -117,6 +117,105 @@ namespace _18
                         {
                             Console.WriteLine("Não existe o codigo informado.");
                         }
+                        break;
+
+                    case 5:
+
+                        Console.WriteLine("Informe o codigo do item");
+                        codpesquisa = int.Parse(Console.ReadLine());
+
+                        if (itensporCodigo.ContainsKey(codpesquisa))
+                        {
+                            ItemBiblioteca item = itensporCodigo[codpesquisa];
+
+                            if (item is IEmprestavel emprestavel)
+                            {
+                                if (emprestavel.Emprestar())
+                                {
+                                    Console.WriteLine("Item emprestado com sucesso!");
+                                }
+
+                                else
+                                {
+                                    Console.WriteLine(" Livro indisponivel");
+                                }
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("item não encontrado");
+                        }
+                        break;
+
+                    case 6:
+                        Console.WriteLine("Informe o codigo do item");
+                        codpesquisa = int.Parse(Console.ReadLine());
+
+                        if (itensporCodigo.ContainsKey(codpesquisa))
+                        {
+                            ItemBiblioteca item = itensporCodigo[codpesquisa];
+
+                            if (item is IEmprestavel emprestavel)
+                            {
+                                emprestavel.Devolver();
+
+                                Console.WriteLine("Item devolvido com sucesso");
+                            }
+
+                            else
+                            {
+                                Console.WriteLine("Erro");
+
+                            }
+                        }
+
+                        else
+                        {
+                            Console.WriteLine("Item nao encontrado");
+                        }
+                        break;
+
+                    case 7:
+
+                        bool encontrouDisponivel = false;
+
+                        foreach (ItemBiblioteca item in itemBiblioteca)
+                        {
+                            if (item.ExemplaresDisponiveis > 0)
+                            {
+                                encontrouDisponivel = true;
+
+                                Console.WriteLine(item.ExibirDetalhes());
+                            }
+                        }
+                        if (!encontrouDisponivel)
+                        {
+                            Console.WriteLine("Nenhum item disponivel");
+                        }
+                        break;
+
+
+                    case 10:
+
+                        var itensIndisponiveis = itemBiblioteca
+                            .Where(item => item.ExemplaresDisponiveis == 0)
+                            .ToList();
+
+                        if (itensIndisponiveis.Any())
+                        {
+                            Console.WriteLine("\n===== ITENS INDISPONÍVEIS =====");
+
+                            foreach (ItemBiblioteca item in itensIndisponiveis)
+                            {
+                                Console.WriteLine(item.ExibirDetalhes());
+                                Console.WriteLine("==============================");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Não existem itens indisponíveis.");
+                        }
+
                         break;
                 }
             }

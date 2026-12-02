@@ -12,6 +12,8 @@ namespace _18
         string titulo;
         int anoPublicacao;
         
+
+
         public ItemBiblioteca(int codigo, string titulo, int anoPublicacao)
         {
             this.codigo = codigo;
@@ -37,5 +39,7 @@ namespace _18
         public abstract string ExibirDetalhes();
 
         public abstract decimal CalcularMulta(int diasAtraso);
+
+        public abstract int ExemplaresDisponiveis { get; }
     }
 }

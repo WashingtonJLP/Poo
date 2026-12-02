@@ -51,6 +51,10 @@ namespace _18
         {
             return diasAtraso <= 0 ? 0 : diasAtraso * 1m;
         }
+        public override int ExemplaresDisponiveis
+        {
+            get { return exemplaresDisponiveis; }
+        }
 
     }
 }
