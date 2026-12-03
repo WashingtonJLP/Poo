@@ -194,6 +194,62 @@ namespace _18
                         }
                         break;
 
+                        case 8:
+{
+                            Console.WriteLine("\n===== RELATÓRIO DA BIBLIOTECA =====");
+
+                            int totalItens = itemBiblioteca.Count;
+
+                            int totalDisponiveis = itemBiblioteca
+                                .Count(item => item.ExemplaresDisponiveis > 0);
+
+                            int totalIndisponiveis = itemBiblioteca
+                                .Count(item => item.ExemplaresDisponiveis == 0);
+
+                            int totalExemplares = itemBiblioteca
+                                .Sum(item => item.ExemplaresDisponiveis);
+
+                            Console.WriteLine($"Total de itens cadastrados: {totalItens}");
+                            Console.WriteLine($"Itens disponíveis: {totalDisponiveis}");
+                            Console.WriteLine($"Itens indisponíveis: {totalIndisponiveis}");
+                            Console.WriteLine($"Total de exemplares disponíveis: {totalExemplares}");
+
+                            Console.WriteLine("\n===== ITENS EM ORDEM ALFABÉTICA =====");
+
+                            var itensOrdenados = itemBiblioteca
+                                .OrderBy(item => item.Titulo);
+
+                            foreach (ItemBiblioteca item in itensOrdenados)
+                            {
+                                Console.WriteLine(item.Titulo);
+                            }
+
+                            break;
+                        }
+
+                    case 9:
+                        {
+                            Console.WriteLine("\n===== CATEGORIAS DA BIBLIOTECA =====");
+
+                            var categorias = itemBiblioteca
+                                .Select(item => item.GetType().Name)
+                                .Distinct()
+                                .OrderBy(categoria => categoria);
+
+                            if (categorias.Any())
+                            {
+                                foreach (string categoria in categorias)
+                                {
+                                    Console.WriteLine(categoria);
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Nenhuma categoria cadastrada.");
+                            }
+
+                            break;
+                        }
 
                     case 10:
 
