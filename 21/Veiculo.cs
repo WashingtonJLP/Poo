@@ -30,7 +30,6 @@ namespace _21
                 Console.WriteLine("Informe uma data valida");
             }
 
-
         }
 
         public string ExibirDetalhes()
