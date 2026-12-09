@@ -8,27 +8,48 @@ namespace _22J01
 {
     internal class PedidoRestaurante : IEntregavel
     {
-        public int Id { get; set; }
-        public double DistanciaKm { get; set; }
-        public int TempoDecorrido { get; set; }
-        public StatusPedido Status { get; set; }
+        private int id;
+        private double distanciaKm;
+        private int tempoDecorrido;
+        private StatusPedido status;
 
         public PedidoRestaurante(int id, double distanciaKm, int tempoDecorrido)
         {
-            Id = id;
-            DistanciaKm = distanciaKm;
-            TempoDecorrido = tempoDecorrido;
-            Status = StatusPedido.Recebido;
+            this.id = id;
+            this.distanciaKm = distanciaKm;
+            this.tempoDecorrido = tempoDecorrido;
+            this.status = StatusPedido.Recebido;
+        }
+
+        public int Id
+        {
+            get { return id; }
+        }
+
+        public double DistanciaKm
+        {
+            get { return distanciaKm; }
+        }
+
+        public int TempoDecorrido
+        {
+            get { return tempoDecorrido; }
+        }
+
+        public StatusPedido Status
+        {
+            get { return status; }
+            set { status = value; }
         }
 
         public decimal CalcularTaxa()
         {
-            return 5m + (decimal)DistanciaKm * 2m;
+            return 5m + (decimal)distanciaKm * 2m;
         }
 
         public int TempoEstimado()
         {
-            return 15 + (int)DistanciaKm * 5;
+            return 15 + (int)distanciaKm * 5;
         }
     }
 }

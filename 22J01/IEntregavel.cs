@@ -8,9 +8,9 @@ namespace _22J01
 {
     internal interface IEntregavel
     {
-        int Id { get; set; }
-        double DistanciaKm { get; set; }
-        int TempoDecorrido { get; set; }
+        int Id { get; }
+        double DistanciaKm { get; }
+        int TempoDecorrido { get; }
         StatusPedido Status { get; set; }
 
         decimal CalcularTaxa();

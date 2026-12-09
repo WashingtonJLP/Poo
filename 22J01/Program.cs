@@ -139,7 +139,7 @@ namespace _22J01
                         break;
 
                     case 0:
-                        Console.WriteLine("Encerrando...");
+                        Console.WriteLine("Encerrando..."); 
                         break;
 
                     default:
